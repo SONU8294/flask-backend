@@ -3,7 +3,7 @@ pipeline {
     stages {
         stage('Clone Code') {
             steps {
-                git branch: 'main', url: 'https://github.com/<your-username>/flask-backend.git'
+                git branch: 'main', url: 'https://github.com/sonu8294/flask-backend.git'
             }
         }
         stage('Install Dependencies') {
@@ -26,5 +26,6 @@ pipeline {
         }
     }
 }
+
 
 
