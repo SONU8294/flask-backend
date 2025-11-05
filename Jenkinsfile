@@ -3,18 +3,28 @@ pipeline {
     stages {
         stage('Clone Code') {
             steps {
-                git branch: 'main', url: 'https://github.com/sonu8294/flask-backend.git'
+                git branch: 'main', url: 'https://github.com/<your-username>/flask-backend.git'
             }
         }
         stage('Install Dependencies') {
             steps {
-                sh 'pip3 install -r requirements.txt'
+                sh '''
+                    python3 -m venv venv
+                    source venv/bin/activate
+                    pip install --upgrade pip
+                    pip install -r requirements.txt
+                '''
             }
         }
         stage('Restart App') {
             steps {
-                sh 'pm2 restart flask-app || pm2 start "python3 app.py" --name flask-app'
+                sh '''
+                    source venv/bin/activate
+                    pm2 restart flask-app || pm2 start "venv/bin/python app.py" --name flask-app
+                '''
             }
         }
     }
 }
+
+
